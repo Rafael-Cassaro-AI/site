@@ -876,15 +876,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         return fail('That email looks incomplete, and it is the only way I would have to reach you.');
       if(er)er.hidden=true;
       if(b){b.disabled=true;b.textContent='Sending…';}
-      // PT: ENTREGA EM 3 CAMADAS — o lead NUNCA pode depender de um servico so.
-      //   1) SUPABASE (banco do Rafael, via /api/contact). Fonte da verdade.
-      //   2) FormSubmit (e-mail). So como aviso/backup.
-      //   3) Se os dois falharem, mostrar os contatos diretos em vez de sumir.
-      // Motivo: em 30/09/2026 o FormSubmit ficou fora do ar (500 em tudo) e o
-      // formulario parou de entregar. Servico gratuito de terceiro nao pode ser
-      // ponto unico de falha do unico canal de captacao do site.
+      // PT: ENTREGA EM CAMADAS (refeito 13/11/2026) — o lead NUNCA depende de um servico so.
+      //   1) Servidor (/api/contact na Vercel): grava no Supabase e avisa por WhatsApp,
+      //      planilha e e-mail do Google. Avisa mesmo se o banco cair.
+      //   2) Se o servidor nao responder: o navegador manda DIRETO para a planilha do
+      //      Google (Apps Script), que grava a linha e manda o e-mail pela conta Google.
+      //      Empresa diferente da Vercel. Teto de envios por hora no proprio script.
+      //   3) FormSubmit, so como ultima reserva.
+      //   4) Se tudo falhar, mostrar os contatos diretos em vez de sumir.
+      // Motivo: em 13/11/2026 os dois avisos por e-mail estavam mortos ao mesmo tempo.
       var pronto=false;
       var API='https://cadastro-clientes-ten.vercel.app/api/contact';
+      var SHEET='https://script.google.com/macros/s/AKfycbyE8_SWxpnlzQqIuZQ5S-qQRBfkpNmFmVKJx0AqE2mrc_K7VLCrJ6bI83o3Ts89pagjPQ/exec';
 
       var payload={
         name:val('name'),
@@ -900,21 +903,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if(at[k])payload[k]=at[k];
       });
 
-      var avisaEmail=function(){
-        // dispara e esquece: se o e-mail falhar, o lead ja esta salvo no banco.
-        try{
-          fetch('https://formsubmit.co/ajax/contato.rafaelcassaro@gmail.com',
-            {method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).catch(function(){});
-        }catch(e){}
-      };
-
       var semSaida=function(){
         if(b){b.disabled=false;b.textContent='Send';}
         fail('Something went wrong on my end and your message did not go through. Please reach me directly on Instagram @rafaelcassaro or call (561) 419-3996, and I will take it from there.');
       };
 
-      // rede de seguranca por tempo: se tudo travar, tenta o POST nativo do FormSubmit.
-      var rede=setTimeout(function(){if(!pronto){pronto=true;f.submit();}},12000);
+      var ultimaReserva=function(){
+        // Camada 3: FormSubmit. Camada 4: contatos diretos.
+        fetch('https://formsubmit.co/ajax/contato.rafaelcassaro@gmail.com',
+          {method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+          .then(function(r){return r.json();})
+          .then(function(j2){
+            if(pronto)return;
+            if(!(j2&&String(j2.success)==='true'))throw new Error('rejected');
+            pronto=true; ok();
+          })
+          .catch(function(){ if(pronto)return; pronto=true; semSaida(); });
+      };
+
+      var reserva=function(){
+        // Camada 2: planilha do Google direto do navegador.
+        if(pronto)return;
+        var linha={
+          origem:(payload.utm_source?payload.utm_source+(payload.utm_medium?' / '+payload.utm_medium:''):'site'),
+          data:new Date().toISOString(), nome:payload.name||ig||em||ph, email:em, telefone:ph,
+          instagram:ig?'@'+ig.replace(/^@/,''):'', mensagem:payload.message,
+          utm_source:payload.utm_source||'', utm_medium:payload.utm_medium||'', utm_campaign:payload.utm_campaign||'',
+          utm_content:payload.utm_content||'', utm_term:payload.utm_term||'',
+          landing_page:payload.landing_page||'', referrer:payload.referrer||'',
+          canal:'site', _honey:val('_honey')
+        };
+        fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({linha:linha})})
+          .then(function(){ if(pronto)return; pronto=true; ok(); })
+          .catch(function(){ if(pronto)return; ultimaReserva(); });
+      };
+
+      // rede de seguranca por tempo: servidor travado por 12s, vai para a reserva.
+      var rede=setTimeout(reserva,12000);
 
       fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
         .then(function(r){return r.json().catch(function(){return {};});})
@@ -922,26 +947,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           if(pronto)return;
           if(!(j&&j.ok===true))throw new Error('api_rejected');
           pronto=true; clearTimeout(rede);
-          avisaEmail();   // banco ja tem o lead; e-mail e so o aviso
-          ok();
+          ok();   // o servidor ja gravou e ja disparou os avisos
         })
-        .catch(function(){
-          // Camada 2: banco falhou, tenta o e-mail como caminho principal.
-          if(pronto)return;
-          fetch('https://formsubmit.co/ajax/contato.rafaelcassaro@gmail.com',
-            {method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-            .then(function(r){return r.json();})
-            .then(function(j2){
-              if(pronto)return;
-              if(!(j2&&String(j2.success)==='true'))throw new Error('rejected');
-              pronto=true; clearTimeout(rede); ok();
-            })
-            .catch(function(){
-              // Camada 3: os dois caminhos morreram. Nao deixar a pessoa sumir.
-              if(pronto)return; pronto=true; clearTimeout(rede);
-              semSaida();
-            });
-        });
+        .catch(function(){ clearTimeout(rede); reserva(); });
     });
   }
 
