@@ -32,8 +32,7 @@
     var fail=function(msg){if(er){er.textContent=msg;er.hidden=false;er.scrollIntoView({behavior:'smooth',block:'center'});}};
     // PT: REGRA DESTE HANDLER — nunca falhar em silencio e nunca barrar gente de verdade.
     // O unico motivo pra nao enviar e a pessoa nao ter deixado NENHUM contato.
-    // Spam quem filtra e o SERVIDOR (campo escondido _honey + detector em
-    // lib/antiBot.js da API, desde 07/12/2026), nunca este codigo aqui.
+    // SEM ANTISPAM desde 26/12/2026, em nenhuma camada. Nao recolocar campo escondido.
     var ok=function(){
       try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_location:'site_inquiry',currency:'USD',value:1});}catch(e){}
       try{if(window.gtag)gtag('event','generate_lead',{form_location:'site_inquiry',currency:'USD',value:1});}catch(e){}
@@ -74,11 +73,7 @@
         phone:ph,
         instagram:ig,
         message:val('message'),
-        source:'site_inquiry',
-        // campo escondido: pessoa nunca ve, robo preenche. O servidor usa isso
-        // pra barrar robo sem atrapalhar ninguem. Ate 07/12/2026 ele ia so pro
-        // FormSubmit e pra planilha, entao a API aceitava robo de qualquer jeito.
-        _honey:val('_honey')
+        source:'site_inquiry'
       };
       // origem: o que ficou guardado na chegada; sem nada guardado, o referrer desta visita
       var at=lerAttr()||{referrer:document.referrer||'',landing_page:location.href};
@@ -114,7 +109,7 @@
           utm_source:payload.utm_source||'', utm_medium:payload.utm_medium||'', utm_campaign:payload.utm_campaign||'',
           utm_content:payload.utm_content||'', utm_term:payload.utm_term||'',
           landing_page:payload.landing_page||'', referrer:payload.referrer||'',
-          canal:'site', _honey:val('_honey')
+          canal:'site'
         };
         fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({linha:linha})})
           .then(function(){ if(pronto)return; pronto=true; ok(); })
