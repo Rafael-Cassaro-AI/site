@@ -17,12 +17,12 @@ function show(i,silent){
   var put=function(){
     if(n!==tok)return;
     img.width=t.getAttribute('width');img.height=t.getAttribute('height');
-    img.src=a.href;img.alt=t.alt;img.style.setProperty('--fp',a.dataset.fp);img.classList.remove('swap');
+    img.srcset=t.srcset;img.src=a.href;img.alt=t.alt;img.style.setProperty('--fp',a.dataset.fp);img.classList.remove('swap');
   };
   if(img.src!==a.href){
     var pre=new Image();pre.onload=pre.onerror=put;
     if(!silent)img.classList.add('swap');
-    pre.src=a.href;
+    pre.sizes=img.sizes;pre.srcset=t.srcset;pre.src=a.href;
   }
   if(lb.classList.contains('open')){lbImg.src=a.href;lbImg.alt=t.alt;}
 }

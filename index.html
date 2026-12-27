@@ -33,8 +33,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-condensed-900i.woff2">
-<link rel="preload" as="image" media="(min-width:768px)" href="assets/paper/hero-paper.webp">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/rc-anton-oblique.woff2">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width:767px)" href="assets/paper/hero-paper-m.webp">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:768px)" href="assets/paper/hero-paper.webp">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body id="top" class="has-mbar pg-home">
@@ -108,7 +109,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
   </div>
   <div class="stage">
-    <button class="stage__open" id="stageOpen" type="button" aria-label="View the full photograph"><img id="stageImg" loading="lazy" width="933" height="1400" style="--fp:50% 44%" src="assets/works/01.jpg" alt="Black and grey forearm tattoo of a bearded fisherman smoking, realism by Rafael Cassaro"></button>
+    <button class="stage__open" id="stageOpen" type="button" aria-label="View the full photograph"><img id="stageImg" loading="lazy" width="933" height="1400" style="--fp:50% 44%" sizes="(max-width:1023px) 100vw, 60vw" srcset="assets/works/01-320.webp 320w, assets/works/01-720.webp 720w, assets/works/01-933.webp 933w" src="assets/works/01.jpg" alt="Black and grey forearm tattoo of a bearded fisherman smoking, realism by Rafael Cassaro"></button>
   </div>
   <div class="stage__ctl">
     <p class="count" id="count" role="status">01 / 12</p>
@@ -116,18 +117,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <button type="button" id="next" aria-label="Next work">&rarr;</button>
   </div>
   <ul class="thumbs" id="thumbs" aria-label="All works">
-        <li data-tags="portraits"><a href="assets/works/01.jpg" data-n="01" data-fp="50% 44%" aria-current=true><img loading="lazy" width="933" height="1400" style="--fp:50% 45%" src="assets/works/01.jpg" alt="Black and grey forearm tattoo of a bearded fisherman smoking, realism by Rafael Cassaro"></a></li>
-        <li data-tags="mythology"><a href="assets/works/02.jpg" data-n="02" data-fp="50% 42%"><img loading="lazy" width="933" height="1400" style="--fp:50% 35%" src="assets/works/02.jpg" alt="Black and grey upper arm tattoo of an Aztec warrior mask with an all-seeing eye"></a></li>
-        <li data-tags="portraits"><a href="assets/works/03.jpg" data-n="03" data-fp="50% 42%"><img loading="lazy" width="787" height="1400" style="--fp:40% 40%" src="assets/works/03.jpg" alt="Black and grey arm tattoo of a woman's portrait with a hand across her face"></a></li>
-        <li data-tags=""><a href="assets/works/04.jpg" data-n="04" data-fp="50% 48%"><img loading="lazy" width="933" height="1400" style="--fp:50% 45%" src="assets/works/04.jpg" alt="Black and grey upper arm tattoo of Egyptian hieroglyphs and an eye inside a triangle"></a></li>
-        <li data-tags="portraits"><a href="assets/works/05.jpg" data-n="05" data-fp="50% 34%"><img loading="lazy" width="1050" height="1400" style="--fp:55% 35%" src="assets/works/05.jpg" alt="Black and grey upper arm tattoo of a smiling elderly woman over a city scene"></a></li>
-        <li data-tags="religious portraits"><a href="assets/works/06.jpg" data-n="06" data-fp="50% 26%"><img loading="lazy" width="1050" height="1400" style="--fp:50% 25%" src="assets/works/06.jpg" alt="Upper arm tattoo of Christ with a crown of thorns, black and grey with touches of color"></a></li>
-        <li data-tags="portraits"><a href="assets/works/07.jpg" data-n="07" data-fp="50% 74%"><img loading="lazy" width="1050" height="1400" style="--fp:45% 45%" src="assets/works/07.jpg" alt="Black and grey upper arm tattoo of a hooded figure beneath a radiant halo"></a></li>
-        <li data-tags="portraits"><a href="assets/works/08.jpg" data-n="08" data-fp="50% 52%"><img loading="lazy" width="787" height="1400" style="--fp:50% 45%" src="assets/works/08.jpg" alt="Black and grey forearm tattoo of a woman's portrait in fine detail"></a></li>
-        <li data-tags="portraits"><a href="assets/works/09.jpg" data-n="09" data-fp="50% 50%"><img loading="lazy" width="1400" height="1400" style="--fp:50% 45%" src="assets/works/09.jpg" alt="Black and grey upper arm tattoo of an elderly man's weathered portrait"></a></li>
-        <li data-tags=""><a href="assets/works/10.jpg" data-n="10" data-fp="50% 50%"><img loading="lazy" width="787" height="1400" style="--fp:50% 55%" src="assets/works/10.jpg" alt="Black and grey forearm tattoo of a bald eagle head in realism"></a></li>
-        <li data-tags="back-pieces"><a href="assets/works/11.jpg" data-n="11" data-fp="50% 58%"><img loading="lazy" width="787" height="1400" style="--fp:50% 55%" src="assets/works/11.jpg" alt="Full back black and grey tattoo of a tiger's face"></a></li>
-        <li data-tags="mythology"><a href="assets/works/12.jpg" data-n="12" data-fp="50% 74%"><img loading="lazy" width="787" height="1106" style="--fp:50% 60%" src="assets/works/12.jpg" alt="Black and grey forearm tattoo of a cracked classical marble bust"></a></li>
+        <li data-tags="portraits"><a href="assets/works/01.jpg" data-n="01" data-fp="50% 44%" aria-current=true><img loading="lazy" width="933" height="1400" style="--fp:50% 45%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/01-320.webp 320w, assets/works/01-720.webp 720w, assets/works/01-933.webp 933w" src="assets/works/01.jpg" alt="Black and grey forearm tattoo of a bearded fisherman smoking, realism by Rafael Cassaro"></a></li>
+        <li data-tags="mythology"><a href="assets/works/02.jpg" data-n="02" data-fp="50% 42%"><img loading="lazy" width="933" height="1400" style="--fp:50% 35%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/02-320.webp 320w, assets/works/02-720.webp 720w, assets/works/02-933.webp 933w" src="assets/works/02.jpg" alt="Black and grey upper arm tattoo of an Aztec warrior mask with an all-seeing eye"></a></li>
+        <li data-tags="portraits"><a href="assets/works/03.jpg" data-n="03" data-fp="50% 42%"><img loading="lazy" width="787" height="1400" style="--fp:40% 40%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/03-320.webp 320w, assets/works/03-720.webp 720w, assets/works/03-787.webp 787w" src="assets/works/03.jpg" alt="Black and grey arm tattoo of a woman's portrait with a hand across her face"></a></li>
+        <li data-tags=""><a href="assets/works/04.jpg" data-n="04" data-fp="50% 48%"><img loading="lazy" width="933" height="1400" style="--fp:50% 45%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/04-320.webp 320w, assets/works/04-720.webp 720w, assets/works/04-933.webp 933w" src="assets/works/04.jpg" alt="Black and grey upper arm tattoo of Egyptian hieroglyphs and an eye inside a triangle"></a></li>
+        <li data-tags="portraits"><a href="assets/works/05.jpg" data-n="05" data-fp="50% 34%"><img loading="lazy" width="1050" height="1400" style="--fp:55% 35%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/05-320.webp 320w, assets/works/05-720.webp 720w, assets/works/05-1050.webp 1050w" src="assets/works/05.jpg" alt="Black and grey upper arm tattoo of a smiling elderly woman over a city scene"></a></li>
+        <li data-tags="religious portraits"><a href="assets/works/06.jpg" data-n="06" data-fp="50% 26%"><img loading="lazy" width="1050" height="1400" style="--fp:50% 25%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/06-320.webp 320w, assets/works/06-720.webp 720w, assets/works/06-1050.webp 1050w" src="assets/works/06.jpg" alt="Upper arm tattoo of Christ with a crown of thorns, black and grey with touches of color"></a></li>
+        <li data-tags="portraits"><a href="assets/works/07.jpg" data-n="07" data-fp="50% 74%"><img loading="lazy" width="1050" height="1400" style="--fp:45% 45%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/07-320.webp 320w, assets/works/07-720.webp 720w, assets/works/07-1050.webp 1050w" src="assets/works/07.jpg" alt="Black and grey upper arm tattoo of a hooded figure beneath a radiant halo"></a></li>
+        <li data-tags="portraits"><a href="assets/works/08.jpg" data-n="08" data-fp="50% 52%"><img loading="lazy" width="787" height="1400" style="--fp:50% 45%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/08-320.webp 320w, assets/works/08-720.webp 720w, assets/works/08-787.webp 787w" src="assets/works/08.jpg" alt="Black and grey forearm tattoo of a woman's portrait in fine detail"></a></li>
+        <li data-tags="portraits"><a href="assets/works/09.jpg" data-n="09" data-fp="50% 50%"><img loading="lazy" width="1400" height="1400" style="--fp:50% 45%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/09-320.webp 320w, assets/works/09-720.webp 720w, assets/works/09-1400.webp 1400w" src="assets/works/09.jpg" alt="Black and grey upper arm tattoo of an elderly man's weathered portrait"></a></li>
+        <li data-tags=""><a href="assets/works/10.jpg" data-n="10" data-fp="50% 50%"><img loading="lazy" width="787" height="1400" style="--fp:50% 55%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/10-320.webp 320w, assets/works/10-720.webp 720w, assets/works/10-787.webp 787w" src="assets/works/10.jpg" alt="Black and grey forearm tattoo of a bald eagle head in realism"></a></li>
+        <li data-tags="back-pieces"><a href="assets/works/11.jpg" data-n="11" data-fp="50% 58%"><img loading="lazy" width="787" height="1400" style="--fp:50% 55%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/11-320.webp 320w, assets/works/11-720.webp 720w, assets/works/11-787.webp 787w" src="assets/works/11.jpg" alt="Full back black and grey tattoo of a tiger's face"></a></li>
+        <li data-tags="mythology"><a href="assets/works/12.jpg" data-n="12" data-fp="50% 74%"><img loading="lazy" width="787" height="1106" style="--fp:50% 60%" sizes="(max-width:1023px) 29vw, 15vw" srcset="assets/works/12-320.webp 320w, assets/works/12-720.webp 720w, assets/works/12-787.webp 787w" src="assets/works/12.jpg" alt="Black and grey forearm tattoo of a cracked classical marble bust"></a></li>
   </ul>
   <span class="works__corner" aria-hidden="true"></span>
   <p class="works__more"><a class="arrow" href="https://instagram.com/rafaelcassaro" target="_blank" rel="noopener">See more on Instagram &rarr;</a></p>
@@ -136,7 +137,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- THE ARTIST: chamada; a biografia inteira mora em /the-artist/ -->
   <section class="artsec" id="artist">
     <div class="art">
-      <div class="art__ph"><img loading="lazy" width="933" height="1400" src="assets/artist/portrait.jpg" alt="Rafael Cassaro, the artist in shadow"></div>
+      <div class="art__ph"><img loading="lazy" width="933" height="1400" sizes="(max-width:1023px) 88vw, 37vw" srcset="assets/artist/portrait-720.webp 720w, assets/artist/portrait-933.webp 933w" src="assets/artist/portrait.jpg" alt="Rafael Cassaro, the artist in shadow"></div>
       <span class="art__left" aria-hidden="true"></span>
       <div class="art__x">
         <p class="kicker">The Artist</p>
@@ -175,11 +176,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
     <ul class="cards">
       <li><a class="card" href="archive/the-wing/">
-        <span class="card__ph"><img loading="lazy" width="933" height="1400" style="--fp:50% 46%" src="assets/archive/01.jpg" alt="Rafael Cassaro going through the sketchbook with Marlene before the first session"><img loading="lazy" width="933" height="1400" style="--fp:50% 47%" src="assets/archive/04.jpg" alt="The finished wing in black and grey across her shoulder"></span>
+        <span class="card__ph"><img loading="lazy" width="933" height="1400" style="--fp:50% 46%" sizes="(max-width:1023px) 46vw, 23vw" srcset="assets/archive/01-480.webp 480w, assets/archive/01-933.webp 933w" src="assets/archive/01.jpg" alt="Rafael Cassaro going through the sketchbook with Marlene before the first session"><img loading="lazy" width="933" height="1400" style="--fp:50% 47%" sizes="(max-width:1023px) 46vw, 23vw" srcset="assets/archive/04-480.webp 480w, assets/archive/04-933.webp 933w" src="assets/archive/04.jpg" alt="The finished wing in black and grey across her shoulder"></span>
         <span class="card__f"><span class="card__n">N&#186; 01</span><span class="card__m"><h3 class="card__t">The Wing</h3><span class="card__c">Black &amp; grey &middot; side</span></span><span class="card__v">View archive <span aria-hidden="true">&rarr;</span></span></span>
       </a></li>
       <li><a class="card" href="archive/the-blade/">
-        <span class="card__ph"><img loading="lazy" width="933" height="1400" style="--fp:60% 55%" src="assets/archive/the-blade-home/01.jpg" alt="Rafael Cassaro working the first pass over the stencil on the forearm"><img loading="lazy" width="933" height="1400" style="--fp:50% 42%" src="assets/archive/the-blade-home/02.jpg" alt="The client looking down at the finished skull and blade on his forearm"></span>
+        <span class="card__ph"><img loading="lazy" width="933" height="1400" style="--fp:60% 55%" sizes="(max-width:1023px) 46vw, 23vw" srcset="assets/archive/the-blade-home/01-480.webp 480w, assets/archive/the-blade-home/01-933.webp 933w" src="assets/archive/the-blade-home/01.jpg" alt="Rafael Cassaro working the first pass over the stencil on the forearm"><img loading="lazy" width="933" height="1400" style="--fp:50% 42%" sizes="(max-width:1023px) 46vw, 23vw" srcset="assets/archive/the-blade-home/02-480.webp 480w, assets/archive/the-blade-home/02-933.webp 933w" src="assets/archive/the-blade-home/02.jpg" alt="The client looking down at the finished skull and blade on his forearm"></span>
         <span class="card__f"><span class="card__n">N&#186; 02</span><span class="card__m"><h3 class="card__t">The Blade</h3><span class="card__c">Black &amp; grey &middot; forearm</span></span><span class="card__v">View archive <span aria-hidden="true">&rarr;</span></span></span>
       </a></li>
     </ul>
@@ -214,7 +215,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p class="scn__e">The forms the work can take.</p>
         <p class="scn__c">Every piece is drawn by hand and made once. Some live only on skin. A few become part of a larger body of work: an original on paper, a place in the annual exhibition, a record in the archive.</p>
       </div>
-      <figure class="comm__ph"><img loading="lazy" src="assets/artist/at-work.jpg" width="1600" height="800" alt="Rafael Cassaro at work, seen in profile under a single light"><figcaption>Photography &mdash; Gerusa Younes</figcaption></figure>
+      <figure class="comm__ph"><img loading="lazy" sizes="(max-width:1023px) 92vw, 48vw" srcset="assets/artist/at-work-760.webp 760w, assets/artist/at-work-1600.webp 1600w" src="assets/artist/at-work.jpg" width="1600" height="800" alt="Rafael Cassaro at work, seen in profile under a single light"><figcaption>Photography &mdash; Gerusa Younes</figcaption></figure>
     </div>
     <div class="forms">
       <article class="form1">

@@ -70,6 +70,9 @@
 }
 @font-face{font-family:"RC Anton";font-weight:400 900;font-style:normal;font-display:swap;src:url(../assets/fonts/rc-anton-oblique.woff2) format('woff2')}
 @font-face{font-family:Jost;font-weight:500;font-style:normal;font-display:swap;src:url(../assets/fonts/jost-500.woff2) format('woff2')}
+/* Letra provisoria com a mesma altura e largura da definitiva: o texto nao pula quando a fonte chega */
+@font-face{font-family:"RC Anton Fallback";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:68.1%;ascent-override:173.3%;descent-override:48.5%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Fallback";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:62.7%;ascent-override:159.5%;descent-override:31.9%;line-gap-override:0%}
 /* ---------- TOKENS ---------- */
 :root{
   color-scheme:dark;
@@ -78,8 +81,8 @@
   --text:#f2f2f2; --text-secondary:#b8b8b8; --text-subtle:#9c9c9c;
   --on-paper:#111111; --divider:#444444; --control-border:#777777; --focus:#ffffff;
 
-  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
-  --font-poster:"RC Anton","Barlow Condensed","Arial Narrow",sans-serif;
+  --font-display:"Barlow Condensed","Barlow Condensed Fallback","Arial Narrow",sans-serif;
+  --font-poster:"RC Anton","RC Anton Fallback","Barlow Condensed","Arial Narrow",sans-serif;
   --font-kicker:Jost,var(--font-ui);
   --u:calc(100vw/1672);
   --font-editorial:"Source Serif 4",Georgia,serif;
@@ -712,6 +715,7 @@ li:nth-child(even)>.card .card__ph::after{transform:scaleX(-1)}
   .form .submit{min-height:60px;font-size:21px;width:100%}
 }
 @media (max-width:767px){
+  .hero__paper{background-image:url(../assets/paper/hero-paper-m.webp)}
   .stage{aspect-ratio:3/4;max-height:none}
   .brand img{display:block}
   .hero__pos{padding-left:var(--edge);letter-spacing:clamp(.06em,calc((100vw - 300px)*.0011 + .06em),.16em)}
