@@ -351,6 +351,7 @@ b{font-weight:600}
 .foot{align-items:center}
 .foot__logo{height:52px;width:auto}
 .foot a{text-underline-offset:4px}
+.foot__note{flex:1 0 100%;text-align:center;font-size:14px}
 .mbar{display:none}
 
 /* ---------- WORKS (medida na referencia de 16/12) ---------- */
@@ -724,6 +725,7 @@ li:nth-child(even)>.card .card__ph::after{transform:scaleX(-1)}
   .strip .display{font-size:11.4vw}
   .strip p{border:0;padding:0;margin:0;font-size:clamp(18px,4.9vw,26px);line-height:1.2}
   .foot{padding-bottom:104px}
+  .foot__note{text-align:left}
   .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--divider);padding-bottom:env(safe-area-inset-bottom)}
   .mbar a{display:flex;align-items:center;justify-content:center;min-height:54px;font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
   .mbar a+a{border-left:1px solid var(--divider)}
